@@ -181,8 +181,6 @@ export class SuscripcionesService {
       );
       await manager.save(
         manager.create(Pago, {
-          usuarioId,
-          planId: plan.id,
           suscripcionId: suscripcion.id,
           monto: monto.toFixed(2),
           moneda: 'BOB',

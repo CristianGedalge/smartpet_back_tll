@@ -197,7 +197,6 @@ describe('SuscripcionesService', () => {
     expect(manager.create).toHaveBeenCalledWith(
       Pago,
       expect.objectContaining({
-        usuarioId: 'citizen-1',
         suscripcionId: createdSubscription.id,
         monto: '29.00',
         estado: 'PAGADO',
@@ -205,6 +204,11 @@ describe('SuscripcionesService', () => {
         ultimosCuatro: '4242',
       }),
     );
+    const pago = manager.create.mock.calls.find(
+      ([entity]) => entity === Pago,
+    )![1];
+    expect(pago).not.toHaveProperty('usuarioId');
+    expect(pago).not.toHaveProperty('planId');
     expect(result.modoPrueba).toBe(true);
     expect(result.pago.ultimosCuatro).toBe('4242');
     expect(result.pago.referencia).toMatch(/^SIM-/);

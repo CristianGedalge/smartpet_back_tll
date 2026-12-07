@@ -2,12 +2,11 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { Usuario } from '../../usuarios/entities/usuario.entity';
-import { Plan } from './plan.entity';
 import { Suscripcion } from './suscripcion.entity';
 
 export enum EstadoPago {
@@ -15,23 +14,10 @@ export enum EstadoPago {
 }
 
 @Entity('pago')
+@Index('IDX_pago_suscripcion', ['suscripcionId'])
 export class Pago {
   @PrimaryGeneratedColumn('uuid')
   id: string;
-
-  @Column({ name: 'usuario_id', type: 'uuid' })
-  usuarioId: string;
-
-  @ManyToOne(() => Usuario, { nullable: false, onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'usuario_id' })
-  usuario: Usuario;
-
-  @Column({ name: 'plan_id', type: 'uuid' })
-  planId: string;
-
-  @ManyToOne(() => Plan, { nullable: false, onDelete: 'RESTRICT' })
-  @JoinColumn({ name: 'plan_id' })
-  plan: Plan;
 
   @Column({ name: 'suscripcion_id', type: 'uuid' })
   suscripcionId: string;
